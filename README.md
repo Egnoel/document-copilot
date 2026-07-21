@@ -12,11 +12,11 @@ Full brief: [docs/client-brief.md](docs/client-brief.md)
 
 | Layer              | Choice                                               |
 | ------------------ | ---------------------------------------------------- |
-| Backend            | Python + FastAPI                                     |
+| Backend            | Node + Expressjs                                     |
 | Frontend           | Vite + React SPA + TypeScript                        |
 | Database           | Supabase Postgres (users, chats, documents, chunks)  |
 | Migrations         | SQLAlchemy models + Alembic                          |
-| Retrieval          | Supabase `pgvector` + Postgres full-text search      |
+| Retrieval          | Supabase  + Postgres full-text search                |
 | Auth               | Supabase Auth (email only)                           |
 | Hosting            | Railway                                              |
 | LLM + embeddings   | OpenAI                                               |
@@ -30,7 +30,7 @@ document-copilot/
 ├── data/               # local corpus + download script (payloads gitignored)
 ├── docs/
 │   └── client-brief.md # the client one-pager
-├── backend/            # FastAPI service
+├── backend/            # Expressjs
 └── frontend/           # React SPA (Vite)
 ```
 
@@ -84,8 +84,7 @@ Install dependencies and migrate the database:
 
 ```bash
 cd backend
-uv sync
-uv run alembic upgrade head
+pnpm install
 
 cd ../frontend
 pnpm install
@@ -95,7 +94,7 @@ Run the backend:
 
 ```bash
 cd backend
-uv run uvicorn app.main:app --reload
+pnpm dev
 ```
 
 Run the frontend in another terminal:
@@ -107,18 +106,6 @@ pnpm dev
 
 Open the Vite URL, usually `http://localhost:5173`.
 
-Useful checks:
-
-```bash
-cd backend
-uv run pytest -m "not integration"
-uv run ruff check .
-uv run python scripts/smoke_retrieval.py
-
-cd ../frontend
-pnpm lint
-pnpm build
-```
 
 ## Sample SEC data
 

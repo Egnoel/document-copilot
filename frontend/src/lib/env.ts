@@ -9,5 +9,5 @@ function requireEnv(name: keyof ImportMetaEnv): string {
 export const env = {
   apiBaseUrl: requireEnv('VITE_API_BASE_URL').replace(/\/$/, ''),
   supabaseUrl: requireEnv('VITE_SUPABASE_URL'),
-  supabaseAnonKey: requireEnv('VITE_SUPABASE_ANON_KEY'),
+  supabaseKey: requireEnv('VITE_SUPABASE_PUBLISHABLE_KEY'),
 } as const
